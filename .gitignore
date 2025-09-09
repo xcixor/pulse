@@ -1,2 +1,10 @@
+__pycache__/
+*.pyc
+.env*
+pulse.db
+/.venv
+/.pytest_cache
+*.egg-info
+dist/
 .vincent
 .qodo

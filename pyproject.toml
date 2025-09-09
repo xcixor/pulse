@@ -1,0 +1,33 @@
+[project]
+name = "period-pulse"
+version = "0.1.0"
+description = "Period Pulse – Social media analytics for menstrual health initiatives in Kenya"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [ { name = "Community" } ]
+dependencies = [
+	"fastapi>=0.111,<1.0",
+	"uvicorn[standard]>=0.30,<1.0",
+	"SQLAlchemy>=2.0,<3.0",
+	"psycopg2-binary>=2.9,<3.0",
+	"python-dotenv>=1.0,<2.0",
+	"pydantic>=2.0,<3.0",
+	"pydantic-settings>=2.0,<3.0"
+]
+
+[project.optional-dependencies]
+dev = [
+	"pytest>=8.0,<9.0",
+	"httpx>=0.27,<1.0"
+]
+
+[project.scripts]
+period-pulse-api = "app.main:app"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+addopts = "-q"
+
+[tool.uv]
+dev-dependencies = ["pytest>=8.0,<9.0", "httpx>=0.27,<1.0"]

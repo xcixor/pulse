@@ -104,3 +104,30 @@ This section outlines the specific components, tools, and technologies required 
    * Thoroughly test all components, from data collection to reporting.  
    * Deploy the application and gather feedback from the target user.
 
+---
+
+## Developer Quick Start (Backend API)
+
+Using the `uv` package manager:
+
+```bash
+# Install dependencies (prod + dev)
+uv sync --all-extras --dev
+
+# Run the API
+uv run uvicorn app.main:app --reload --port 8000
+
+# Health check
+curl http://127.0.0.1:8000/api/v1/health
+
+# Run tests
+uv run pytest
+```
+
+Environment variables (see `.env.example`):
+- DATABASE_URL (default sqlite:///./pulse.db)
+- ENVIRONMENT (development|production)
+- DEBUG (true|false)
+
+See `docs/system-design.md` for the evolving architecture notes.
+
