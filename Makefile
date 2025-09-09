@@ -6,3 +6,9 @@ test:
 
 freeze:
 	pip freeze > requirements.lock
+
+migrate:
+	uv run alembic upgrade head
+
+revision:
+	uv run alembic revision --autogenerate -m "$(msg)"
