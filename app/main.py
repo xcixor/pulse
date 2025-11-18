@@ -1,9 +1,10 @@
 from contextlib import asynccontextmanager
-from fastapi import FastAPI
+from fastapi import FastAPI, WebSocket
 from .api.v1 import router as api_v1_router
 from .config import get_settings
 from .database import init_db  # TODO: remove after confirming Alembic workflow in all environments
 from .logging_config import configure_logging
+from .websocket import websocket_endpoint
 
 settings = get_settings()
 
@@ -24,3 +25,9 @@ async def root():
     return {"message": "Welcome to Period Pulse API", "environment": settings.environment}
 
 app.include_router(api_v1_router, prefix='/api/v1')
+
+# WebSocket endpoint for real-time alerts
+@app.websocket('/ws/alerts')
+async def alerts_websocket(websocket: WebSocket):
+    await websocket_endpoint(websocket)
+

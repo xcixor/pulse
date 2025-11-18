@@ -54,6 +54,12 @@ class ModelTypeEnum(str, enum.Enum):
     location_ner = "location_ner"
 
 
+class ReportTypeEnum(str, enum.Enum):
+    weekly = "weekly"
+    monthly = "monthly"
+    custom = "custom"
+
+
 class County(Base):
     __tablename__ = "counties"
 
@@ -159,3 +165,16 @@ class LabelItem(Base):
     gold_topics: Mapped[Optional[dict]] = mapped_column(JSON)  # list/structure of topic labels
     annotator_id: Mapped[Optional[str]] = mapped_column(String)
     labeled_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True))
+
+
+class Report(Base):
+    __tablename__ = "reports"
+
+    id: Mapped[str] = mapped_column(String, primary_key=True, default=_uuid_pk)
+    report_type: Mapped[ReportTypeEnum] = mapped_column(Enum(ReportTypeEnum), nullable=False)
+    period_start: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    period_end: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    generated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=datetime.utcnow, nullable=False)
+    file_path: Mapped[Optional[str]] = mapped_column(String)
+    summary_json: Mapped[Optional[dict]] = mapped_column(JSON)  # key metrics, stats
+    title: Mapped[Optional[str]] = mapped_column(String)
